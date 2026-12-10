@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zheng Wei — Marketing & Brand Management</title>
+  <meta name="description" content="Zheng Wei — MSc Marketing at HKU. Brand management, sustainability communications, and data-driven content strategy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --accent: #0f172a;
+      --accent-2: #2563eb;
+      --border: #e5e7eb;
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.03);
+      --shadow-md: 0 10px 34px -12px rgba(15,23,42,0.18);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15,23,42,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #fff;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .topnav { display: flex; gap: 26px; }
+    .topnav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color .18s ease;
+    }
+    .topnav a:hover { color: #fff; }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+
+    /* ---------- Hero ---------- */
+    header.hero {
+      background: var(--accent);
+      color: #fff;
+      padding: 78px 0 66px;
+      position: relative;
+      overflow: hidden;
+    }
+    header.hero::after {
+      content: "";
+      position: absolute;
+      right: -140px;
+      top: -140px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(37,99,235,0.35), transparent 65%);
+      pointer-events: none;
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .photo {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.16);
+      flex-shrink: 0;
+    }
+    .name { font-size: clamp(2.2rem, 5vw, 2.9rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .role { font-size: clamp(1rem, 2vw, 1.15rem); font-weight: 500; color: #94a3b8; margin-top: 8px; }
+    .contact-row {
+      display: flex;
+      gap: 10px 22px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+    .contact-row a { text-decoration: none; transition: color .18s; }
+    .contact-row a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ---------- Main ---------- */
+    main { padding: 44px 0 90px; }
+    .section-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin: 52px 0 20px;
+      font-weight: 700;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .cards { display: grid; gap: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-header.no-gap { margin-bottom: 0; }
+    .card-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .card-sub { font-size: 0.9rem; color: var(--muted); margin-top: 3px; }
+    .date {
+      background: #eff6ff;
+      color: var(--accent-2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .date.award { background: #fef3c7; color: #b45309; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag { background: #f3f4f6; color: #374151; font-size: 0.78rem; padding: 5px 10px; border-radius: 6px; font-weight: 500; }
+    ul.bullets { margin: 12px 0 0 18px; color: #374151; font-size: 0.94rem; }
+    ul.bullets li { margin-bottom: 7px; }
+    ul.bullets li:last-child { margin-bottom: 0; }
+    ul.bullets li::marker { color: var(--accent-2); }
+
+    /* ---------- Metrics ---------- */
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px;
+    }
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .metric-value { font-size: 1.7rem; font-weight: 800; color: var(--accent-2); letter-spacing: -0.02em; }
+    .metric-label { font-size: 0.76rem; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* ---------- Skills ---------- */
+    .skills-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px 32px; }
+    .skill-label { font-size: 0.85rem; font-weight: 600; margin-bottom: 7px; display: flex; justify-content: space-between; gap: 10px; }
+    .skill-label span:last-child { color: var(--muted); font-weight: 500; }
+    .bar { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent-2); border-radius: 4px; width: 0; transition: width 1s cubic-bezier(.22,1,.36,1); }
+
+    /* ---------- Tool chips ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--accent);
+      color: #94a3b8;
+      padding: 46px 0;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    footer a { color: #e2e8f0; text-decoration: none; }
+    footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    footer .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 720px) {
+      .header-grid { grid-template-columns: 1fr; text-align: center; gap: 22px; }
+      .photo { margin: 0 auto; width: 112px; height: 112px; }
+      .contact-row { justify-content: center; }
+      header.hero { padding: 56px 0 48px; }
+      .card { padding: 20px; }
+      .topnav {
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        background: var(--accent);
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 24px 18px;
+        display: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .topnav.open { display: flex; }
+      .topnav a { padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+      .nav-toggle { display: block; }
+      .topbar-inner { position: relative; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .bar-fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">Zheng Wei</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="topnav" id="topnav">
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="header-grid">
+        <img src="photo.png" alt="Portrait of Zheng Wei" class="photo">
+        <div>
+          <h1 class="name">Zheng Wei</h1>
+          <p class="role">Marketing · Brand Management · Sustainability Communications</p>
+          <div class="contact-row">
+            <a href="mailto:u3679708@connect.hku.hk">u3679708@connect.hku.hk</a>
+            <a href="tel:+85270861521">+852 7086 1521</a>
+            <span>Hong Kong SAR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="section-title reveal">At a Glance</div>
+    <div class="metric-grid reveal">
+      <div class="metric"><div class="metric-value" data-count="50" data-suffix="%">0%</div><div class="metric-label">User Activity Growth</div></div>
+      <div class="metric"><div class="metric-value" data-count="300" data-suffix="K+">0</div><div class="metric-label">Video Views</div></div>
+      <div class="metric"><div class="metric-value" data-count="6" data-suffix="K+">0</div><div class="metric-label">Followers Gained</div></div>
+      <div class="metric"><div class="metric-value" data-count="3" data-suffix="">0</div><div class="metric-label">Internships</div></div>
+    </div>
+
+    <div class="section-title reveal" id="education">Education</div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-header no-gap">
+          <div>
+            <div class="card-title">The University of Hong Kong</div>
+            <div class="card-sub">Master of Science in Marketing</div>
+          </div>
+          <span class="date">09/2026 – 11/2027</span>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Renmin University of China</div>
+            <div class="card-sub">Bachelor of Economics in Resource and Environmental Economics<br>Minor in Environmental Science and Engineering</div>
+          </div>
+          <span class="date">09/2022 – 06/2026</span>
+        </div>
+        <div class="tags">
+          <span class="tag">First-class Scholarship · Top 5%</span>
+          <span class="tag">Outstanding Student Leader · Top 5%</span>
+          <span class="tag">Merit Student · Top 5%</span>
+          <span class="tag">Innovation Competition · 1st Prize</span>
+          <span class="tag">Challenge Cup · Bronze</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title reveal" id="experience">Internship Experience</div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Glodon Company Limited</div>
+            <div class="card-sub">Marketing Promotion Intern</div>
+          </div>
+          <span class="date">05/2026 – 07/2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Supported the 2026 Engineering Digital Intelligence Conference, coordinating media interviews and live-stream coverage with outlets including Xinhua News and China Construction News.</li>
+          <li>Designed promotional materials including event posters; proofread bilingual marketing content.</li>
+          <li>Assisted in LinkedIn content planning and posting to enhance brand engagement on professional platforms.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Event Marketing</span>
+          <span class="tag">Media Relations</span>
+          <span class="tag">Bilingual Content</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Siemens Ltd., China</div>
+            <div class="card-sub">Operations Intern, Sustainability Department</div>
+          </div>
+          <span class="date">09/2025 – 02/2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Independently managed the end-to-end execution of Siemens' "Golden Ideas" competition, from process design to on-site coordination, engaging 21 departments and collecting 242 innovative proposals.</li>
+          <li>Coordinated the editorial process of Siemens' internal sustainability quarterly newsletter, liaising with business units to gather and review content, ensuring timely publication.</li>
+          <li>Managed daily operations of Wezero (Siemens' internal carbon reduction app) and the sustainability community, achieving a 50% increase in platform user activity.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Project Ownership</span>
+          <span class="tag">Internal Comms</span>
+          <span class="tag">Community Operations</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Adfaith Management Consulting Inc.</div>
+            <div class="card-sub">Analyst Intern, LEED Division</div>
+          </div>
+          <span class="date">06/2025 – 09/2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Participated in the "15th Five-Year Plan" strategy project for a central SOE in logistics, focusing on how macroeconomic trends and the dual-carbon policy shaped the market landscape and created new growth opportunities.</li>
+          <li>Synthesised insights from 300+ pages of policy documents and industry white papers to assess market readiness and competitive landscape for renewable energy solutions.</li>
+          <li>Benchmarked 18 global energy firms' financial and ESG performance using Wind; combined PESTEL and Porter's Five Forces models to generate a marketing strategy report.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Strategy Research</span>
+          <span class="tag">ESG Benchmarking</span>
+          <span class="tag">Policy Analysis</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title reveal" id="projects">Projects</div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Greenwashing Mechanisms under Diverging ESG Disclosure Standards</div>
+            <div class="card-sub">Independent research · BYD case study</div>
+          </div>
+          <span class="date">03/2025 – 06/2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Conducted a comparative analysis of ESG disclosure regimes (China, EU CSRD, U.S. SEC) and used BYD as a case study to examine tailored communication strategies for different regional audiences.</li>
+          <li>Quantified discrepancies between BYD's Chinese and English ESG reports — e.g., 72% of Scope 3 emissions omitted in the Chinese version — uncovering strategic choices and reputational risks.</li>
+          <li>Applied policy analysis, the CBAM framework and data reconstruction techniques to identify greenwashing risks and protect brand integrity.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">ESG Disclosure</span>
+          <span class="tag">Brand Integrity</span>
+          <span class="tag">Data Reconstruction</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Practical Paths for Farmer Income Growth via Triple-Industry Integration</div>
+            <div class="card-sub">Field research · Team project</div>
+          </div>
+          <span class="date award">Third Prize</span>
+        </div>
+        <ul class="bullets">
+          <li>Led fieldwork in Xianju, Zhejiang, interviewing farmers, cooperatives and enterprises, plus 200+ questionnaires to diagnose pain points across the production–processing–agritourism chain.</li>
+          <li>Authored the project report proposing a "GI Branding + Deep Processing + Agritourism" strategy, quantifying the premium impact of key inputs.</li>
+          <li>Produced a documentary short as a visual pitch deck, translating research insights into compelling business narratives.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Market Research</span>
+          <span class="tag">Business Modelling</span>
+          <span class="tag">Visual Storytelling</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Campus One-Stop Fresh Fruit Group-Buying Initiative</div>
+            <div class="card-sub">Entrepreneurship project</div>
+          </div>
+          <span class="date">03/2024 – 06/2024</span>
+        </div>
+        <ul class="bullets">
+          <li>Consolidated project resources and created the business pitch deck, contributing to UI interface beautification.</li>
+          <li>Awarded First Prize (University Level) in the 3rd Beijing College Students Innovation and Entrepreneurship Competition ("Jingcai Dachuang").</li>
+          <li>Bronze Prize in the Main Track of the "Qingchuang Beijing" 2024 "Challenge Cup" Capital College Students Entrepreneurship Plan Competition.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Pitch Design</span>
+          <span class="tag">UI/Visual</span>
+          <span class="tag">Entrepreneurship</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title reveal" id="leadership">Leadership & Extracurricular</div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Sunshine Admission Studio, RUC</div>
+            <div class="card-sub">Chairman · 60-member team</div>
+          </div>
+          <span class="date">05/2023 – 05/2025</span>
+        </div>
+        <ul class="bullets">
+          <li>Led the planning and production of a short-video matrix for admission publicity; a single video surpassed 300,000 views.</li>
+          <li>Managed the studio's social media accounts and created trending topics, growing followers by over 6,000.</li>
+          <li>Managed and led a 60-member team, developing annual publicity strategies and coordinating divisions for efficient execution.</li>
+          <li>Planned and executed multiple large-scale online admission info sessions and campus open days, reaching over 1,000 prospective students and parents.</li>
+          <li>Led recruitment in Dongguan during admission seasons, building high school liaison groups connecting 300+ students, parents and teachers.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Short-Video Strategy</span>
+          <span class="tag">Community Building</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title reveal" id="skills">Skills</div>
+    <div class="card skills-card reveal">
+      <div>
+        <div class="skill-label"><span>Marketing & Brand Strategy</span><span>90%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="90"></div></div>
+      </div>
+      <div>
+        <div class="skill-label"><span>Data Analysis (Python / Stata / SPSS)</span><span>85%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+      <div>
+        <div class="skill-label"><span>Content Creation (Canva / Ps / CapCut)</span><span>90%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="90"></div></div>
+      </div>
+      <div>
+        <div class="skill-label"><span>ESG & Sustainability Communications</span><span>85%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+      <div>
+        <div class="skill-label"><span>Event & Project Management</span><span>88%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="88"></div></div>
+      </div>
+      <div>
+        <div class="skill-label"><span>English (IELTS 7.0)</span><span>85%</span></div>
+        <div class="bar"><div class="bar-fill" data-width="85"></div></div>
+      </div>
+    </div>
+
+    <div class="section-title reveal">Toolkit</div>
+    <div class="chips reveal">
+      <span class="chip">PowerPoint</span>
+      <span class="chip">Excel</span>
+      <span class="chip">Python</span>
+      <span class="chip">Stata</span>
+      <span class="chip">SPSS</span>
+      <span class="chip">Arc-GIS</span>
+      <span class="chip">Canva</span>
+      <span class="chip">Photoshop</span>
+      <span class="chip">CapCut</span>
+      <span class="chip">Wind</span>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="mailto:u3679708@connect.hku.hk">u3679708@connect.hku.hk</a>
+        <a href="tel:+85270861521">+852 7086 1521</a>
+      </div>
+      <div>© <span id="year">2025</span> Zheng Wei. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('topnav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? '✕' : '☰';
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.textContent = '☰';
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach(el => el.classList.add('visible'));
+      document.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.width + '%');
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
+
+      // Skill bars
+      const barIo = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.width = entry.target.dataset.width + '%';
+            barIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.bar-fill').forEach(b => barIo.observe(b));
+
+      // Metric counters
+      const animateCount = (el) => {
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1100;
+        const start = performance.now();
+        const step = (now) => {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const metricIo = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            metricIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      document.querySelectorAll('.metric-value[data-count]').forEach(el => metricIo.observe(el));
+    }
+  </script>
+</body>
+</html>
